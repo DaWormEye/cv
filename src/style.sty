@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2026/12/07 Curriculum vitae]
+\RequirePackage[a4paper,top=18mm,bottom=18mm,left=21mm,right=21mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{hyperref}
+\setmainfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf,
+  Ligatures=NoCommon
+]
+\definecolor{ink}{HTML}{191E1B}
+\definecolor{muted}{HTML}{4B5450}
+\definecolor{accent}{HTML}{234A3A}
+\definecolor{rulegray}{HTML}{CCD2CE}
+\hypersetup{colorlinks,urlcolor=accent,pdfdisplaydoctitle,pdflang=en}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\AtBeginDocument{\raggedright\color{ink}\fontsize{11.4pt}{16.3pt}\selectfont}
+
+\newcommand{\CVHeader}[5]{%
+  \hypersetup{pdftitle={#1 -- CV},pdfauthor={#1}}%
+  {\fontsize{35pt}{38pt}\selectfont\bfseries #1\par}%
+  \vspace{2pt}%
+  {\fontsize{13pt}{16pt}\selectfont #2\par}%
+  \vspace{6pt}%
+  {\fontsize{10.5pt}{14pt}\selectfont\color{muted}#3\quad #4\par}%
+  \vspace{10pt}%
+  #5\par
+}
+
+\newcommand{\CVSection}[1]{%
+  \par\vspace{15pt}%
+  {\color{rulegray}\hrule height 0.45pt}%
+  \vspace{5pt}%
+  {\fontsize{10.5pt}{13pt}\selectfont\bfseries\color{accent}#1\par}%
+  \vspace{5pt}%
+  \nopagebreak
+}
+
+\newcommand{\CVEntry}[3]{%
+  \par\noindent\textbf{#1}%
+  \if\relax\detokenize{#2}\relax\else\enspace{\color{muted}#2}\fi
+  \if\relax\detokenize{#3}\relax\else\hfill\mbox{\small\color{muted}#3}\fi
+  \par\nopagebreak
+}
+\newcommand{\CVEntrySpace}{\par\vspace{7pt}}
+\newcommand{\CVLinkSep}{\hspace{0.65em}\textperiodcentered\hspace{0.65em}}
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{label=\textbullet,leftmargin=1em,itemsep=2.5pt,topsep=2.5pt,parsep=0pt,partopsep=0pt}

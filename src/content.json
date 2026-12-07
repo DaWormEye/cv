@@ -1,0 +1,96 @@
+{
+  "name": "Seth Chan",
+  "title": "Technical Founder & Software Developer",
+  "location": "Stockholm, Sweden",
+  "summary": "I build financial intelligence software for earnings research, from data ingestion and AI agents to quantitative model evaluation and web applications.",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://se.linkedin.com/in/seth-chan-792b58336"
+    },
+    {
+      "label": "github.com/DaWormEye",
+      "url": "https://github.com/DaWormEye"
+    },
+    {
+      "label": "corteqx.com",
+      "url": "https://corteqx.com/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Experience",
+      "entries": [
+        {
+          "name": "Corteqx",
+          "role": "Founder & Developer",
+          "date": "2025–present",
+          "bullets": [
+            "Independently built and launched a financial intelligence platform with an archive of 1,500+ published earnings analyses as of December 2026.",
+            "Built the pipeline that tracks reporting dates, captures filings on release, records pre-report expectations and publishes source-linked analysis of the results.",
+            "Developed the web application and earnings calendar covering reporting seasons across the Nordics, Australia, Canada and Singapore."
+          ]
+        },
+        {
+          "name": "Marqent UF",
+          "role": "Co-founder & CEO",
+          "date": "2026–present",
+          "url": "https://ungforetagsamhet.se/company/marqent-uf",
+          "bullets": [
+            "Built an AI marketing tool for small businesses that turns connected sources into draft posts and campaign recommendations for review."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Selected Projects",
+      "entries": [
+        {
+          "name": "Earnings Reaction Model",
+          "role": "Corteqx",
+          "description": "Evaluated a model of market reactions to earnings releases. Version 3 lowered the primary evaluation score from 0.5366 to 0.5106, a 4.8% improvement on a sealed historical holdout."
+        },
+        {
+          "name": "Channel Foundry",
+          "description": "Worked on an agent-driven video production workflow with scene-level quality checks, targeted regeneration and final checks of the assembled video."
+        },
+        {
+          "name": "StokkAI",
+          "date": "2025",
+          "description": "Prototyped time-series models for Swedish equities in Python, using chronological evaluation and testing the effect of transaction costs."
+        }
+      ]
+    },
+    {
+      "heading": "Technical Skills",
+      "rows": [
+        {
+          "label": "Programming & web",
+          "value": "Python, TypeScript, SQL, React, Next.js, Git"
+        },
+        {
+          "label": "Data & AI",
+          "value": "PostgreSQL, data ingestion, LLM agents, quantitative model evaluation"
+        }
+      ]
+    },
+    {
+      "heading": "Education",
+      "entries": [
+        {
+          "name": "Norra Real",
+          "role": "Upper secondary school, Stockholm",
+          "date": "2024–2027 (expected)"
+        }
+      ]
+    },
+    {
+      "heading": "Languages",
+      "rows": [
+        {
+          "value": "English, Swedish"
+        }
+      ]
+    }
+  ]
+}
