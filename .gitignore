@@ -1,8 +1,8 @@
 /.build/
 /.review/
 /.venv/
-/docs/index.html
-/docs/Seth-Chan-CV.pdf
+/private/
+/docs/
 __pycache__/
 .DS_Store
 *.aux

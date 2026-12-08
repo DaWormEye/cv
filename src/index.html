@@ -3,23 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="$description">
-  <title>$name · CV</title>
+  <title>{{name}} · Technical founder and AI systems developer</title>
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="{{name}}">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="canonical" href="{{portfolio}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{name}} · {{headline}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{portfolio}}">
+  <meta property="og:image" content="{{portfolio}}assets/portrait-standing-900.webp">
+  <link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Crect x='21' y='21' width='6' height='6' fill='%23d22b1e'/%3E%3C/svg%3E">
 </head>
 <body>
-  <main class="page">
-    <header class="intro">
-      <h1>$name</h1>
-      <p class="title">$title</p>
-      <address class="contact">
-        <span>$location</span>
-        <ul aria-label="Professional links">$links</ul>
-      </address>
-      <p class="summary">$summary</p>
-      <a class="download" href="$pdf" download>Download CV <span>(PDF)</span></a>
-    </header>
-    $sections
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top">{{name}}</a>
+    <nav aria-label="Sections"><ul class="bar__nav">{{nav}}</ul></nav>
+    <a class="bar__cv" href="{{short_pdf}}" download>CV <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero__text">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{headline}} · {{location}}</p>
+        <h1 class="hero__name" id="hero-name">{{name}}</h1>
+        <p class="hero__intro">{{intro}}</p>
+        <p class="hero__detail">{{intro_detail}}</p>
+        <ul class="hero__links" aria-label="Profiles">{{links}}</ul>
+      </div>
+      <figure class="hero__figure">
+        {{hero_image}}
+      </figure>
+      <dl class="now" aria-label="Now">{{now}}</dl>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <p class="section-head__label">Selected work</p>
+        <h2 class="section-head__title" id="work-title">Systems I have designed, built and shipped.</h2>
+      </header>
+      {{featured}}
+      <div class="more">
+        <h3 class="more__title">More projects</h3>
+        <ul class="cards">{{more}}</ul>
+      </div>
+    </section>
+
+    <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+      <figure class="expertise__figure">{{about_image}}</figure>
+      <div class="expertise__text">
+        <header class="section-head section-head--inline">
+          <p class="section-head__label">Expertise</p>
+          <h2 class="section-head__title" id="expertise-title">Broad by necessity, deep where it matters.</h2>
+        </header>
+        <p class="how"><span class="how__label">How I work.</span> {{how}}</p>
+        <dl class="skills">{{skills}}</dl>
+      </div>
+    </section>
+
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <header class="section-head">
+        <p class="section-head__label">Experience</p>
+        <h2 class="section-head__title" id="experience-title">Where the work happened.</h2>
+      </header>
+      <div class="experience__grid">
+        <figure class="experience__figure">{{experience_image}}</figure>
+        <div class="experience__lists">
+          <h3 class="list-title">Founder and company roles</h3>
+          <ol class="entries">{{experience}}</ol>
+          <h3 class="list-title">Earlier ventures</h3>
+          <ol class="entries">{{ventures}}</ol>
+          <h3 class="list-title">Hackathons and competitions</h3>
+          <ol class="entries">{{hackathons}}</ol>
+          <h3 class="list-title">Education</h3>
+          <ol class="entries">{{education}}</ol>
+          <p class="languages"><span>Languages</span> <span class="languages__value">{{languages}}</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="section-head__label">Contact</p>
+      <h2 class="contact__title" id="contact-title">Building something that needs to read the world? Let’s talk.</h2>
+      <ul class="contact__links" aria-label="Profiles">{{links}}</ul>
+      <ul class="downloads" aria-label="Download CV">{{downloads}}</ul>
+    </section>
   </main>
+
+  <footer class="foot">
+    <p>© 2026 {{name}} · {{location}}</p>
+    <p>Set in Inter and Newsreader. One content file builds this site and both LaTeX CVs.</p>
+  </footer>
 </body>
 </html>

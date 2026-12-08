@@ -1,96 +1,439 @@
 {
-  "name": "Seth Chan",
-  "title": "Technical Founder & Software Developer",
-  "location": "Stockholm, Sweden",
-  "summary": "I build financial intelligence software for earnings research, from data ingestion and AI agents to quantitative model evaluation and web applications.",
-  "links": [
-    {
-      "label": "LinkedIn",
-      "url": "https://se.linkedin.com/in/seth-chan-792b58336"
-    },
-    {
-      "label": "github.com/DaWormEye",
-      "url": "https://github.com/DaWormEye"
-    },
-    {
-      "label": "corteqx.com",
-      "url": "https://corteqx.com/"
-    }
-  ],
+  "person": {
+    "name": "Seth Chan",
+    "headline": "Technical founder · AI systems developer",
+    "location": "Stockholm, Sweden",
+    "portfolio": "https://dawormeye.github.io/cv/",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "short": "linkedin.com/in/seth-chan-792b58336",
+        "url": "https://se.linkedin.com/in/seth-chan-792b58336"
+      },
+      {
+        "label": "GitHub",
+        "short": "github.com/DaWormEye",
+        "url": "https://github.com/DaWormEye"
+      },
+      {
+        "label": "Corteqx",
+        "short": "corteqx.com",
+        "url": "https://corteqx.com/"
+      }
+    ]
+  },
+  "summary": {
+    "short": "I build AI systems for financial research and design, ship and operate the whole stack: automated data collection, document processing, agent orchestration, historical model evaluation, backend services, web applications and the servers they run on.",
+    "long": "I build AI systems for financial research. Since 2024 I have shipped an iOS app, a series of stock-prediction systems and Corteqx, a live financial intelligence platform that I designed, built and operate. My work spans automated data collection, document processing, agent orchestration, historical evaluation, backend services, web applications and self-managed infrastructure. I direct AI coding agents for much of the implementation and keep architecture, review and verification in my own hands."
+  },
   "sections": [
     {
+      "id": "experience",
       "heading": "Experience",
       "entries": [
         {
+          "id": "corteqx",
           "name": "Corteqx",
           "role": "Founder & Developer",
-          "date": "2025–present",
-          "bullets": [
-            "Independently built and launched a financial intelligence platform with an archive of 1,500+ published earnings analyses as of December 2026.",
-            "Built the pipeline that tracks reporting dates, captures filings on release, records pre-report expectations and publishes source-linked analysis of the results.",
-            "Developed the web application and earnings calendar covering reporting seasons across the Nordics, Australia, Canada and Singapore."
+          "date": "2025 – present",
+          "place": "Stockholm",
+          "url": "https://corteqx.com/",
+          "short": [
+            "Built and launched a financial intelligence platform for earnings, company events and Swedish public policy. Over 1,500 earnings analyses published as of December 2026; free public beta since November 2026.",
+            "Automated the earnings workflow end to end: reporting dates collected across four markets, reports captured at release, expectations fixed before each report and source-linked analysis published after it.",
+            "Built collectors and document processing for financial reports, issuer announcements, earnings webcasts and parliamentary records, keeping the source of every fact.",
+            "Operate the platform on self-managed infrastructure: a Linux GPU server for collection and local model inference, and a public server with blue-green deployments."
+          ],
+          "long": [
+            "Built and launched a financial intelligence platform for earnings, company events and Swedish public policy. Over 1,500 earnings analyses published as of December 2026; free public beta since November 2026.",
+            "Automated the earnings workflow end to end: reporting dates collected for Stockholm, Sydney, Toronto and Singapore, reports captured at release, expectations fixed before each report and source-linked analysis published after it.",
+            "Built web scrapers and document processing for financial reports, issuer announcements, earnings webcasts (with speech-to-text on a local GPU) and parliamentary records, keeping the source of every fact.",
+            "Developed the web application in Next.js and TypeScript: earnings calendar, pages for 886 Swedish listed companies, an events feed and a tracker for the Swedish state budget and legislation.",
+            "Built Corteqx AI, an authenticated, usage-limited assistant with rights-aware retrieval and spend controls, and an MCP endpoint that lets AI clients query Corteqx data.",
+            "Evaluate forecasting models on sealed historical holdouts with point-in-time data. Version 3 of the earnings-reaction model lowered the primary error score from 0.5366 to 0.5106 (4.8%).",
+            "Built an orchestration system for AI coding and research agents: written approvals, isolated Git worktrees, scoped write access and independent verification of results.",
+            "Run the platform on a Linux GPU server and a public server with blue-green deployments, Docker, systemd, PostgreSQL and nightly backups with restore checks."
           ]
         },
         {
+          "id": "marqent",
           "name": "Marqent UF",
           "role": "Co-founder & CEO",
-          "date": "2026–present",
+          "date": "2026 – present",
+          "place": "Stockholm",
           "url": "https://ungforetagsamhet.se/company/marqent-uf",
-          "bullets": [
-            "Built an AI marketing tool for small businesses that turns connected sources into draft posts and campaign recommendations for review."
+          "short": [
+            "Lead a student company (Ung Företagsamhet) building an AI marketing agent for small businesses. Built the platform: connected sources become draft posts, campaign plans and outreach suggestions for human review."
+          ],
+          "long": [
+            "Lead a student company (Ung Företagsamhet) building an AI marketing agent for small businesses.",
+            "Built the multi-tenant platform in Next.js, TypeScript and PostgreSQL with row-level security: connected sources become draft posts, campaign plans and outreach suggestions for human review.",
+            "Designed the safety boundary: scheduled agent work is draft-only, and model routing covers OpenAI, Anthropic, Gemini and local models through Ollama and LM Studio."
           ]
         }
       ]
     },
     {
-      "heading": "Selected Projects",
+      "id": "ventures",
+      "heading": "Earlier ventures",
       "entries": [
         {
-          "name": "Earnings Reaction Model",
-          "role": "Corteqx",
-          "description": "Evaluated a model of market reactions to earnings releases. Version 3 lowered the primary evaluation score from 0.5366 to 0.5106, a 4.8% improvement on a sealed historical holdout."
-        },
-        {
-          "name": "Channel Foundry",
-          "description": "Worked on an agent-driven video production workflow with scene-level quality checks, targeted regeneration and final checks of the assembled video."
-        },
-        {
+          "id": "stokkai",
           "name": "StokkAI",
+          "role": "Independent research project",
           "date": "2025",
-          "description": "Prototyped time-series models for Swedish equities in Python, using chronological evaluation and testing the effect of transaction costs."
+          "short": [
+            "Built seven versions of a stock-prediction system in Python: TensorFlow LSTM models, XGBoost classifiers and PyTorch expert ensembles, tested chronologically with transaction costs. Deployed a prediction service on Azure with Docker."
+          ],
+          "long": [
+            "Built seven versions of a stock-prediction system for Swedish and US equities, moving from TensorFlow/Keras LSTM models on daily and intraday prices to XGBoost classifiers and PyTorch expert ensembles.",
+            "Ran Optuna searches over technical-indicator strategies with chronological validation and transaction-cost modelling; trained and compared over 1,100 model checkpoints.",
+            "Deployed a prediction service to Azure Container Apps with Docker, Container Registry and Blob Storage, and automated daily runs."
+          ]
+        },
+        {
+          "id": "stakehold",
+          "name": "Stakehold",
+          "role": "Founder & iOS developer",
+          "date": "2024 – 2025",
+          "short": [
+            "Built a SwiftUI iOS app for sharing startup ideas and finding contributors, with Firebase Authentication, Firestore and Storage, plus its website."
+          ],
+          "long": [
+            "Built a SwiftUI iOS app for sharing startup ideas and finding contributors, with Firebase Authentication, Cloud Firestore and Firebase Storage.",
+            "Built the website in HTML, CSS and JavaScript, including an interactive Three.js globe."
+          ]
+        }
+      ],
+      "long_break": true
+    },
+    {
+      "id": "projects",
+      "heading": "Selected projects",
+      "only": "long",
+      "entries": [
+        {
+          "id": "film",
+          "name": "Corteqx Film Studio",
+          "date": "2026",
+          "long": [
+            "Programmatic video production: films composed in HTML and rendered to video, with narration generated by open-source text-to-speech on my own server. The narrated brand film was published on Corteqx's LinkedIn and X in December 2026."
+          ]
+        },
+        {
+          "id": "social",
+          "name": "Social publishing engine",
+          "date": "2026",
+          "long": [
+            "Automated LinkedIn and X publishing from Corteqx analyses, with timeliness rules, daily caps, a stricter policy for sensitive sectors and verification that each post went out."
+          ]
+        },
+        {
+          "id": "metaculus",
+          "name": "Autonomous forecasting bot",
+          "date": "2026",
+          "long": [
+            "Forecasting agent for the Metaculus FutureEval benchmark: local language models, Corteqx data through MCP, and backtests on resolved prediction markets with point-in-time news."
+          ]
+        },
+        {
+          "id": "demoverket",
+          "name": "Demoverket",
+          "date": "2026",
+          "long": [
+            "Generator of personalised mobile web-app demos for local restaurants from structured evidence, with automated browser QA at phone and desktop sizes and recorded walkthroughs."
+          ]
+        },
+        {
+          "id": "channel-foundry",
+          "name": "Channel Foundry",
+          "long": [
+            "Agent-driven video production workflow with scene-level quality checks, targeted regeneration and checks of the assembled video."
+          ]
         }
       ]
     },
     {
-      "heading": "Technical Skills",
+      "id": "hackathons",
+      "heading": "Hackathons",
+      "entries": [
+        {
+          "id": "vultr",
+          "name": "Vultr Hackathon",
+          "role": "Team project",
+          "date": "Nov 2026",
+          "place": "Stockholm",
+          "short": [
+            "Self-healing web-scraper agent: an LLM writes the scraper, a vision model checks results against screenshots, and generated code runs in gVisor sandboxes."
+          ],
+          "long": [
+            "Self-healing web-scraper agent: an LLM writes the scraper, a vision model checks the results against screenshots, the agent rewrites the scraper when the page changes, and generated code runs in gVisor sandboxes."
+          ]
+        },
+        {
+          "id": "codegeist",
+          "name": "Atlassian Codegeist 2026",
+          "role": "Entrant",
+          "date": "Dec 2026",
+          "only": "long",
+          "long": [
+            "Building an Atlassian Forge app on the Corteqx MCP endpoint (in progress)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "heading": "Technical skills",
       "rows": [
         {
-          "label": "Programming & web",
-          "value": "Python, TypeScript, SQL, React, Next.js, Git"
+          "label": "Programming",
+          "value": "Python, TypeScript, JavaScript, SQL, Swift, Bash"
         },
         {
-          "label": "Data & AI",
-          "value": "PostgreSQL, data ingestion, LLM agents, quantitative model evaluation"
+          "label": "AI & ML",
+          "value": "LLM agents and tool use, agent orchestration, MCP, evaluation design, PyTorch, TensorFlow, XGBoost, Optuna, local inference, speech-to-text"
+        },
+        {
+          "label": "Data",
+          "value": "Web scraping (Playwright), document processing, PostgreSQL, SQLite"
+        },
+        {
+          "label": "Product",
+          "value": "Next.js, React, FastAPI, SwiftUI, Firebase, Three.js"
+        },
+        {
+          "label": "Infrastructure",
+          "value": "Linux, Docker, systemd, Cloudflare, Azure, GPU servers, GitHub Actions"
         }
       ]
     },
     {
+      "id": "education",
       "heading": "Education",
       "entries": [
         {
+          "id": "norra-real",
           "name": "Norra Real",
-          "role": "Upper secondary school, Stockholm",
-          "date": "2024–2027 (expected)"
+          "role": "Upper secondary school",
+          "date": "2024 – 2027",
+          "place": "Stockholm",
+          "note": "graduating 2027"
         }
-      ]
-    },
-    {
-      "heading": "Languages",
+      ],
       "rows": [
         {
+          "label": "Languages",
           "value": "English, Swedish"
         }
       ]
     }
-  ]
+  ],
+  "web": {
+    "description": "Seth Chan is a technical founder and AI systems developer in Stockholm. Founder of Corteqx, co-founder of Marqent UF.",
+    "intro": "I build AI systems that read the world’s information, test what they believe against history and put the result in front of people who make decisions.",
+    "intro_detail": "Founder of Corteqx, a financial intelligence platform I designed, built and run. Co-founder and CEO of Marqent UF. Before that: stock-prediction systems and an iOS app. I study at Norra Real in Stockholm and graduate in 2027.",
+    "now": [
+      {
+        "label": "Building",
+        "value": "Corteqx AI and the policy workspace"
+      },
+      {
+        "label": "Leading",
+        "value": "Marqent UF"
+      },
+      {
+        "label": "Entered",
+        "value": "Atlassian Codegeist 2026"
+      }
+    ],
+    "how": "I own the architecture, the product decisions and the verification. For much of the implementation I direct AI coding agents (Claude Code and Codex) through a system I built: work is proposed in writing, approved by me, run in isolated workspaces and checked independently before it ships.",
+    "featured": [
+      {
+        "id": "corteqx",
+        "index": "01",
+        "kicker": "Founder & Developer · 2025 – present",
+        "title": "Corteqx",
+        "lede": "A financial intelligence platform that tracks every report, fixes its expectations before the numbers land, and explains what happened after.",
+        "facts": [
+          {
+            "value": "1,500+",
+            "label": "earnings analyses published"
+          },
+          {
+            "value": "886",
+            "label": "Swedish listed companies covered"
+          },
+          {
+            "value": "4",
+            "label": "markets in the earnings calendar"
+          }
+        ],
+        "facts_note": "Figures as of December 2026.",
+        "areas": [
+          {
+            "title": "Automated collection",
+            "text": "Collectors for reporting dates, financial reports, issuer announcements, webcasts and parliamentary records, each fact tied to its source document."
+          },
+          {
+            "title": "Document processing",
+            "text": "Reports captured at release and turned into structured results; earnings calls transcribed on a local GPU."
+          },
+          {
+            "title": "Agents and orchestration",
+            "text": "AI agents research, draft and verify under written approvals, in isolated workspaces with scoped permissions."
+          },
+          {
+            "title": "Historical evaluation",
+            "text": "Forecasts scored on sealed holdouts with point-in-time data. The v3 reaction model cut the primary error score by 4.8%."
+          },
+          {
+            "title": "Product",
+            "text": "Next.js application with an earnings calendar, company pages, events, a policy and budget workspace, Corteqx AI and an MCP endpoint."
+          },
+          {
+            "title": "Infrastructure",
+            "text": "A Linux GPU server for collection and inference, a public server with blue-green deploys, nightly backups with restore checks."
+          }
+        ],
+        "images": [
+          {
+            "src": "assets/corteqx-discover.webp",
+            "alt": "Corteqx Discover page: a search field above sector cards for basic materials, industrials, health care, technology and financials, each illustrated with an artwork.",
+            "caption": "Discover"
+          },
+          {
+            "src": "assets/corteqx-policy.webp",
+            "alt": "Corteqx Policy page showing Sweden’s proposed 2027 budget of 1,573 billion kronor, with spending by area led by defence and civil preparedness.",
+            "caption": "Policy · Swedish state budget"
+          },
+          {
+            "src": "assets/corteqx-earnings.webp",
+            "alt": "Corteqx earnings calendar for February 2027 with company logos on each day and a list of reports for 17 February, filtered by market.",
+            "caption": "Earnings calendar"
+          }
+        ],
+        "links": [
+          {
+            "label": "Visit corteqx.com",
+            "url": "https://corteqx.com/"
+          }
+        ]
+      },
+      {
+        "id": "marqent",
+        "index": "02",
+        "kicker": "Co-founder & CEO · 2026 – present",
+        "title": "Marqent UF",
+        "lede": "An AI marketing agent for small businesses that does the research and drafting, and asks before it acts.",
+        "body": "Marqent is our student company in the Ung Företagsamhet programme. I lead the company and built the platform: a multi-tenant application where a business connects its sources, sets goals and gets draft posts, campaign plans and outreach suggestions to review. Scheduled agent work is draft-only by design. Models run through OpenAI, Anthropic or Gemini, or locally through Ollama and LM Studio.",
+        "stack": "Next.js · TypeScript · PostgreSQL with row-level security · multi-model routing",
+        "image": {
+          "src": "assets/portrait-reading.webp",
+          "alt": "Seth reading printed Marqent material at a classroom desk, a laptop beside him.",
+          "position": "50% 35%"
+        },
+        "links": [
+          {
+            "label": "Marqent UF at Ung Företagsamhet",
+            "url": "https://ungforetagsamhet.se/company/marqent-uf"
+          }
+        ]
+      },
+      {
+        "id": "stokkai",
+        "index": "03",
+        "kicker": "Independent research · 2025",
+        "title": "StokkAI",
+        "lede": "Seven versions of a stock-prediction system, and an early lesson in honest evaluation.",
+        "body": "StokkAI started with TensorFlow LSTM models on Swedish stock prices and moved through XGBoost classifiers, Optuna strategy searches and PyTorch expert ensembles. Each version was tested chronologically and with transaction costs, which is where most promising results disappeared. That lesson shaped how Corteqx evaluates models. The last versions ran as a Docker service on Azure.",
+        "timeline": [
+          {
+            "when": "Apr 2025",
+            "what": "TensorFlow LSTM models on daily and intraday prices"
+          },
+          {
+            "when": "May 2025",
+            "what": "Technical indicators and XGBoost classifiers"
+          },
+          {
+            "when": "Jun 2025",
+            "what": "Optuna searches over indicator strategies"
+          },
+          {
+            "when": "Aug 2025",
+            "what": "Cross-stock relations, quarterly reports, Azure deployment"
+          },
+          {
+            "when": "Oct 2025",
+            "what": "PyTorch expert ensembles, over 1,100 checkpoints"
+          }
+        ],
+        "stack": "Python · TensorFlow · PyTorch · XGBoost · Optuna · Docker · Azure"
+      },
+      {
+        "id": "film",
+        "index": "04",
+        "kicker": "Programmatic video · 2026",
+        "title": "Corteqx Film Studio",
+        "lede": "Films written as code: compositions in HTML, rendered to video and narrated by a voice generated on my own server.",
+        "body": "Each film is its own repository with the source of every asset recorded. The narrated brand film, From Grid to Growth, moves from archival trading floors to a field of 2,546 points that resolves into the Corteqx mark. It was published on Corteqx’s LinkedIn and X in December 2026.",
+        "image": {
+          "src": "assets/film-frame.webp",
+          "alt": "Frame from the film From Grid to Growth: the words “Every report, understood.” inside a spiral field of grey dots on black.",
+          "position": "50% 50%"
+        },
+        "credit": "Music: Scott Buckley, “Signal To Noise” (CC BY 4.0)."
+      }
+    ],
+    "more": [
+      {
+        "title": "Stakehold",
+        "meta": "iOS · 2024 – 2025",
+        "text": "SwiftUI app for sharing startup ideas and finding contributors, built on Firebase Authentication, Firestore and Storage, with a Three.js website."
+      },
+      {
+        "title": "Corteqx AI",
+        "meta": "AI product · 2026",
+        "text": "Authenticated assistant beta with rights-aware retrieval, spend controls and an MCP endpoint for AI clients."
+      },
+      {
+        "title": "Social publishing engine",
+        "meta": "Automation · 2026",
+        "text": "Automated LinkedIn and X publishing from Corteqx analyses, with timeliness rules, daily caps and sent-post verification."
+      },
+      {
+        "title": "Forecasting bot",
+        "meta": "Agents · 2026",
+        "text": "Autonomous forecasting agent for the Metaculus FutureEval benchmark, running local models and backtested on resolved markets."
+      },
+      {
+        "title": "Demoverket",
+        "meta": "Web · 2026",
+        "text": "Personalised mobile web-app demos for local restaurants, generated from structured evidence and checked by automated browser QA."
+      },
+      {
+        "title": "Channel Foundry",
+        "meta": "Agents · video",
+        "text": "Agent-driven video workflow with scene-level quality checks and targeted regeneration."
+      }
+    ],
+    "portraits": {
+      "hero": {
+        "src": "assets/portrait-standing.webp",
+        "srcset": "assets/portrait-standing-900.webp 900w, assets/portrait-standing.webp 1600w",
+        "alt": "Portrait of Seth Chan in a navy jacket against a grey studio backdrop, looking into the camera."
+      },
+      "about": {
+        "src": "assets/portrait-chair.webp",
+        "srcset": "assets/portrait-chair-900.webp 900w, assets/portrait-chair.webp 1600w",
+        "alt": "Seth Chan in a white shirt, sitting backwards on a wooden chair with his arms folded over its back."
+      },
+      "experience": {
+        "src": "assets/portrait-armchair.webp",
+        "srcset": "assets/portrait-armchair-900.webp 900w, assets/portrait-armchair.webp 1600w",
+        "alt": "Seth Chan in an armchair, resting his cheek on his hand."
+      }
+    }
+  }
 }
