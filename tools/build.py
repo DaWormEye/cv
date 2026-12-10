@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Build and validate both CV PDFs and the portfolio site from src/content.json.
+"""Build and validate the four CV PDFs and the portfolio site from src/experience.json.
 
 Outputs (in docs/):
-  Seth-Chan-CV.pdf             one A4 page, for applications and hackathons
-  Seth-Chan-CV-Extended.pdf    two A4 pages, technical
+  Seth-Chan-CV.pdf             General CV (education, leadership, ventures, skills)
+  Seth-Chan-CV-Technical.pdf   Technical CV (also written to Seth-Chan-CV-Extended.pdf,
+                               the URL the earlier extended CV used)
+  Seth-Chan-CV-Founder.pdf     Founder CV
+  Seth-Chan-CV-Research.pdf    Research CV
   index.html + assets/         the portfolio website
+
+Which entries each CV shows, and in which order, is set in experience.json under
+"cvs". Each entry holds one wording per audience under "bullets".
 
 Usage:
   tools/build.py                       build everything into docs/
@@ -29,10 +35,8 @@ SOURCE = ROOT / "src"
 SITE = ROOT / "docs"
 BUILD = ROOT / ".build"
 BUNDLE = "https://relay.fullyjustified.net/default_bundle_v33.tar"
-VARIANTS = {
-    "short": {"pdf": "Seth-Chan-CV.pdf", "pages": 1, "label": "One-page CV"},
-    "long": {"pdf": "Seth-Chan-CV-Extended.pdf", "pages": 2, "label": "Extended technical CV"},
-}
+DATABASE = SOURCE / "experience.json"
+PAGES = {}  # page count of each built CV, for the website's download list
 TEX_ESCAPES = str.maketrans({
     "\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "#": r"\#",
     "$": r"\$", "%": r"\%", "&": r"\&", "_": r"\_",
@@ -43,45 +47,43 @@ TEX_ESCAPES = str.maketrans({
 # ---------------------------------------------------------------- content
 
 
-def included(item, variant):
-    only = item.get("only")
-    return only is None or only == variant
+def entry(db, entry_id):
+    try:
+        return db["entries"][entry_id]
+    except KeyError:
+        raise SystemExit(f"Unknown entry id in experience.json: {entry_id!r}") from None
 
 
-def entries_for(section, variant):
-    result = []
-    for entry in section.get("entries", []):
-        if not included(entry, variant):
-            continue
-        if variant == "short" and "short" not in entry and "note" not in entry:
-            continue
-        result.append(entry)
-    return result
+def bullets(item, audience):
+    """The entry's wording for one audience. Education entries may have none."""
+    found = item["bullets"].get(audience, item["bullets"].get("default"))
+    if found is None:
+        if item["kind"] == "education":
+            return []
+        raise SystemExit(f"{item['name']} has no {audience!r} wording in experience.json.")
+    return found
 
 
-def bullets_for(entry, variant):
-    return entry.get(variant) or entry.get("long" if variant == "short" else "short") or []
+def role(item, audience):
+    return item.get("roles", {}).get(audience, item.get("role", ""))
 
 
-def plain_markers(cv, variant):
+def plain_markers(db, name):
     """Text that must appear, in order, in the extracted PDF text."""
-    person = cv["person"]
+    person = db["person"]
     markers = [person["name"], person["location"]]
-    for section in cv["sections"]:
-        if not included(section, variant):
-            continue
+    for section in db["cvs"][name]["sections"]:
         markers.append(section["heading"])
-        markers.extend(entry["name"] for entry in entries_for(section, variant))
+        markers.extend(entry(db, entry_id)["name"] for entry_id in section.get("entries", []))
     return markers
 
 
-def expected_urls(cv, variant):
-    urls = {link["url"] for link in cv["person"]["links"]}
-    if variant == "long":
-        urls.add(cv["person"]["portfolio"])
-    for section in cv["sections"]:
-        if included(section, variant):
-            urls.update(entry["url"] for entry in entries_for(section, variant) if entry.get("url"))
+def expected_urls(db, name):
+    urls = {link["url"] for link in db["person"]["links"]} | {db["person"]["portfolio"]}
+    for section in db["cvs"][name]["sections"]:
+        for entry_id in section.get("entries", []):
+            if entry(db, entry_id).get("url"):
+                urls.add(entry(db, entry_id)["url"])
     return urls
 
 
@@ -100,59 +102,47 @@ def tex_link(label, url):
     return cmd("href", tex(url), tex(label))
 
 
-def render_tex(cv, variant):
-    person = cv["person"]
+def render_tex(db, name):
+    person, cv = db["person"], db["cvs"][name]
     links = [tex_link(link["short"], link["url"]) for link in person["links"]]
-    if variant == "long":
-        links.append(tex_link(person["portfolio"].removeprefix("https://").rstrip("/"), person["portfolio"]))
+    links.append(tex_link(person["portfolio"].removeprefix("https://").rstrip("/"), person["portfolio"]))
     lines = [
-        cmd("CVSetup", tex(person["name"]), tex(VARIANTS[variant]["label"])),
-        cmd("CVHeader", tex(person["name"]), tex(person["headline"]), tex(person["location"]),
-            r"\CVLinkSep{}".join(links), tex(cv["summary"][variant])),
+        cmd("CVSetup", tex(person["name"]), tex(cv["label"])),
+        cmd("CVHeader", tex(person["name"]), tex(cv["headline"]), tex(person["location"]),
+            r"\CVLinkSep{}".join(links), tex(cv["summary"])),
     ]
     for section in cv["sections"]:
-        if not included(section, variant):
-            continue
-        entries = entries_for(section, variant)
-        rows = section.get("rows", [])
-        if not entries and not rows:
-            continue
-        if variant == "long" and section.get("long_break"):
-            lines.append(r"\CVPageBreak")
         lines.append(cmd("CVSection", tex(section["heading"])))
-        compact = section["id"] in ("projects", "education")
-        for entry in entries:
-            name = tex_link(entry["name"], entry["url"]) if entry.get("url") else tex(entry["name"])
-            role = tex(entry.get("role", ""))
-            if entry.get("note"):
-                role = role + (", " if role else "") + tex(entry["note"])
-            lines.append(cmd("CVEntry", name, role, tex(entry.get("date", "")), tex(entry.get("place", ""))))
-            bullets = bullets_for(entry, variant) if "note" not in entry else []
-            if compact or len(bullets) == 1:
-                lines.extend(cmd("CVText", tex(bullet)) for bullet in bullets)
-            elif bullets:
+        for entry_id in section.get("entries", []):
+            item = entry(db, entry_id)
+            title = tex_link(item["name"], item["url"]) if item.get("url") else tex(item["name"])
+            lines.append(cmd("CVEntry", title, tex(role(item, name)), tex(item.get("date", "")), tex(item.get("place", ""))))
+            text = bullets(item, name)
+            if len(text) == 1:
+                lines.append(cmd("CVText", tex(text[0])))
+            elif text:
                 lines.append(r"\begin{CVItems}")
-                lines.extend(r"\item " + tex(bullet) for bullet in bullets)
+                lines.extend(r"\item " + tex(bullet) for bullet in text)
                 lines.append(r"\end{CVItems}")
             lines.append(r"\CVEntryEnd")
-        if rows:
+        if section.get("rows"):
             lines.append(r"\begin{CVRows}")
-            lines.extend(cmd("CVRow", tex(row.get("label", "")), tex(row["value"])) for row in rows)
+            lines.extend(cmd("CVRow", tex(row["label"]), tex(row["value"])) for row in db["skills"][section["rows"]])
             lines.append(r"\end{CVRows}")
         lines.append(r"\CVSectionEnd")
     return "\n".join(lines) + "\n"
 
 
-def compile_pdf(cv, variant, style_dir, work):
+def compile_pdf(db, variant, style_dir, work):
     shutil.copyfile(style_dir / "cv.sty", work / "cv.sty")
     (work / f"{variant}.tex").write_text(
         "\\documentclass[a4paper]{article}\n"
-        f"\\newcommand\\CVVariant{{{variant}}}\n\\usepackage{{cv}}\n"
+        "\\usepackage{cv}\n"
         "\\begin{document}\n"
         f"\\input{{{variant}-content.tex}}\n\\end{{document}}\n",
         encoding="utf-8",
     )
-    (work / f"{variant}-content.tex").write_text(render_tex(cv, variant), encoding="utf-8")
+    (work / f"{variant}-content.tex").write_text(render_tex(db, variant), encoding="utf-8")
     environment = os.environ | {"SOURCE_DATE_EPOCH": "1767225600", "XDG_CACHE_HOME": str(BUILD / "cache")}
     compiler = BUILD / "toolchain" / "tectonic"
     if not compiler.is_file():
@@ -168,18 +158,19 @@ def compile_pdf(cv, variant, style_dir, work):
     return work / f"{variant}.pdf"
 
 
-def validate_pdf(pdf, cv, variant):
+def validate_pdf(pdf, db, variant):
     reader = PdfReader(pdf)
-    expected = VARIANTS[variant]["pages"]
-    if len(reader.pages) != expected:
-        raise SystemExit(f"The {variant} CV must be {expected} A4 page(s). Found {len(reader.pages)}.")
+    limit = db["cvs"][variant]["max_pages"]
+    if len(reader.pages) > limit:
+        raise SystemExit(f"The {variant} CV must fit {limit} A4 page(s). Found {len(reader.pages)}.")
     for page in reader.pages:
         if abs(float(page.mediabox.width) - 595.28) > 1 or abs(float(page.mediabox.height) - 841.89) > 1:
             raise SystemExit("Every CV page must be A4 portrait.")
-    text = " ".join(" ".join(page.extract_text().split()) for page in reader.pages)
-    folded = text.casefold()
+    # Spaces are ignored: text extraction splits kerned pairs such as "Y outh".
+    folded = "".join("".join(page.extract_text().split()) for page in reader.pages).casefold()
     cursor = 0
-    for marker in plain_markers(cv, variant):
+    for marker in plain_markers(db, variant):
+        marker = "".join(marker.split())
         position = folded.find(marker.casefold(), cursor)
         if position < 0:
             raise SystemExit(f"{variant} CV text is missing or out of order at {marker!r}.")
@@ -190,10 +181,10 @@ def validate_pdf(pdf, cv, variant):
             action = reference.get_object().get("/A", {})
             if action.get("/URI"):
                 actual.add(str(action["/URI"]))
-    wanted = expected_urls(cv, variant)
+    wanted = expected_urls(db, variant)
     if actual != wanted:
         raise SystemExit(f"{variant} CV links differ from the content: {sorted(actual ^ wanted)}")
-    return text
+    return len(reader.pages)
 
 
 # ---------------------------------------------------------------- website
@@ -209,17 +200,13 @@ def web_link(label, url, cls=""):
     return f'<a{attr} href="{esc(url)}"{external}>{esc(label)}</a>'
 
 
-def picture(image, sizes, cls="", loading="lazy", position=None):
+def picture(image, sizes, cls="", loading="eager", position=None):
     style = f' style="object-position:{esc(position)}"' if position else ""
     srcset = f' srcset="{esc(image["srcset"])}" sizes="{esc(sizes)}"' if image.get("srcset") else ""
     return (
         f'<img class="{cls}" src="{esc(image["src"])}"{srcset} alt="{esc(image["alt"])}"'
         f' loading="{loading}" decoding="async"{style}>'
     )
-
-
-def section_by_id(cv, section_id):
-    return next(section for section in cv["sections"] if section["id"] == section_id)
 
 
 def web_featured(item):
@@ -244,7 +231,7 @@ def web_featured(item):
     if item.get("images"):
         figures = "".join(
             f'<figure class="screen screen--{i}">'
-            f'<img src="{esc(image["src"])}" alt="{esc(image["alt"])}" loading="lazy" decoding="async" width="1800" height="1026">'
+            f'<img src="{esc(image["src"])}" alt="{esc(image["alt"])}" loading="eager" decoding="async" width="1800" height="1026">'
             f'<figcaption>{esc(image["caption"])}</figcaption></figure>'
             for i, image in enumerate(item["images"])
         )
@@ -280,26 +267,37 @@ def web_featured(item):
     return "\n".join(parts)
 
 
-def web_entry(entry):
-    name = web_link(entry["name"], entry["url"]) if entry.get("url") else esc(entry["name"])
-    meta = " · ".join(esc(part) for part in (entry.get("role"), entry.get("place")) if part)
-    bullets = entry.get("long") or entry.get("short") or []
-    items = "".join(f"<li>{esc(bullet)}</li>" for bullet in bullets)
-    note = f'<p class="entry__note">{esc(entry["note"])}</p>' if entry.get("note") else ""
+def web_text(item):
+    return item["bullets"].get("web") or item["bullets"].get("general") or bullets(item, "technical")
+
+
+def web_entry(item):
+    name = web_link(item["name"], item["url"]) if item.get("url") else esc(item["name"])
+    meta = " · ".join(esc(part) for part in (item.get("role"), item.get("place")) if part)
+    items = "".join(f"<li>{esc(bullet)}</li>" for bullet in web_text(item))
     return (
         '<li class="entry">'
-        f'<p class="entry__date">{esc(entry.get("date", ""))}</p>'
-        f'<div class="entry__main"><h4>{name}</h4><p class="entry__meta">{meta}</p>{note}'
+        f'<p class="entry__date">{esc(item.get("date", ""))}</p>'
+        f'<div class="entry__main"><h4>{name}</h4><p class="entry__meta">{meta}</p>'
         f'{"<ul>" + items + "</ul>" if items else ""}</div></li>'
     )
 
 
-def render_html(cv):
-    person, web = cv["person"], cv["web"]
+def card(meta, title, text):
+    return f'<li class="card"><p class="card__meta">{esc(meta)}</p><h4>{esc(title)}</h4><p>{esc(text)}</p></li>'
+
+
+def cv_files(db):
+    return [cv["pdf"] for cv in db["cvs"].values()] + [a for cv in db["cvs"].values() for a in cv.get("aliases", [])]
+
+
+def render_html(db):
+    person, web = db["person"], db["web"]
     portraits = web["portraits"]
     nav = "".join(
         f'<li><a href="#{target}">{label}</a></li>'
-        for target, label in (("work", "Work"), ("expertise", "Expertise"), ("experience", "Experience"), ("contact", "Contact"))
+        for target, label in (("work", "Work"), ("expertise", "Expertise"), ("leadership", "Leadership"),
+                              ("experience", "Experience"), ("contact", "Contact"))
     )
     links = "".join(f"<li>{web_link(link['label'], link['url'])}</li>" for link in person["links"])
     now = "".join(
@@ -307,27 +305,37 @@ def render_html(cv):
     )
     featured = "\n".join(web_featured(item) for item in web["featured"])
     more = "".join(
-        f'<li class="card"><p class="card__meta">{esc(item["meta"])}</p><h4>{esc(item["title"])}</h4><p>{esc(item["text"])}</p></li>'
-        for item in web["more"]
+        card(web["more_meta"][entry_id], entry(db, entry_id)["name"], web_text(entry(db, entry_id))[0])
+        for entry_id in web["more"]
     )
     skills = "".join(
         f'<div class="skill"><dt>{esc(row["label"])}</dt><dd>{esc(row["value"])}</dd></div>'
-        for row in section_by_id(cv, "skills")["rows"]
+        for row in db["skills"]["technical"]
     )
-    experience = "".join(web_entry(entry) for entry in section_by_id(cv, "experience")["entries"])
-    ventures = "".join(web_entry(entry) for entry in section_by_id(cv, "ventures")["entries"])
-    hackathons = "".join(web_entry(entry) for entry in section_by_id(cv, "hackathons")["entries"])
-    education = "".join(web_entry(entry) for entry in section_by_id(cv, "education")["entries"])
-    languages = esc(section_by_id(cv, "education")["rows"][0]["value"])
-    downloads = "".join(
-        f'<li><a class="download" href="{info["pdf"]}" download><span class="download__label">{esc(info["label"])}</span>'
-        f'<span class="download__meta">PDF · {info["pages"]} page{"s" if info["pages"] > 1 else ""}</span></a></li>'
-        for info in VARIANTS.values()
+    lead = web["leadership"]
+    leadership_facts = "".join(
+        f'<div class="fact"><dt>{esc(fact["label"])}</dt><dd>{esc(fact["value"])}</dd></div>' for fact in lead["facts"]
     )
+    leadership_cards = "".join(
+        card(c["meta"], c["title"], c["text"] if "text" in c else " ".join(web_text(entry(db, c["id"]))))
+        for c in lead["cards"]
+    )
+    experience = "".join(
+        f'<h3 class="list-title">{esc(group["title"])}</h3>'
+        f'<ol class="entries">{"".join(web_entry(entry(db, entry_id)) for entry_id in group["entries"])}</ol>'
+        for group in web["experience_lists"]
+    )
+    downloads = []
+    for cv in db["cvs"].values():
+        pages = PAGES.get(cv["pdf"], cv["max_pages"])
+        downloads.append(
+            f'<li><a class="download" href="{cv["pdf"]}" download><span class="download__label">{esc(cv["label"])}</span>'
+            f'<span class="download__meta">PDF · {pages} page{"s" if pages > 1 else ""}</span></a></li>'
+        )
     template = (SOURCE / "index.html").read_text(encoding="utf-8")
     values = {
         "name": esc(person["name"]),
-        "headline": esc(person["headline"]),
+        "headline": esc(web["headline"]),
         "location": esc(person["location"]),
         "description": esc(web["description"]),
         "portfolio": esc(person["portfolio"]),
@@ -343,13 +351,13 @@ def render_html(cv):
         "featured": featured,
         "more": more,
         "skills": skills,
-        "experience": experience,
-        "ventures": ventures,
-        "hackathons": hackathons,
-        "education": education,
-        "languages": languages,
-        "downloads": downloads,
-        "short_pdf": VARIANTS["short"]["pdf"],
+        "leadership_title": esc(lead["title"]),
+        "leadership_facts": leadership_facts,
+        "leadership_cards": leadership_cards,
+        "experience_lists": experience,
+        "languages": esc(person["languages"]),
+        "downloads": "".join(downloads),
+        "general_pdf": db["cvs"]["general"]["pdf"],
     }
 
     def substitute(match):
@@ -381,18 +389,19 @@ def validate_html(page):
 # ---------------------------------------------------------------- main
 
 
-def build_pdfs(cv, style_dir, out_dir):
+def build_pdfs(db, style_dir, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cv-", dir=BUILD) as directory:
         work = Path(directory)
-        for variant, info in VARIANTS.items():
-            pdf = compile_pdf(cv, variant, style_dir, work)
+        for variant, cv in db["cvs"].items():
+            pdf = compile_pdf(db, variant, style_dir, work)
             shutil.copyfile(pdf, BUILD / f"last-{variant}.pdf")
-            validate_pdf(pdf, cv, variant)
-            shutil.copyfile(pdf, out_dir / info["pdf"])
-            pages = info["pages"]
-            print(f"Built {out_dir.name}/{info['pdf']} ({pages} A4 page{'s' if pages > 1 else ''}).")
+            pages = validate_pdf(pdf, db, variant)
+            PAGES[cv["pdf"]] = pages
+            for name in [cv["pdf"], *cv.get("aliases", [])]:
+                shutil.copyfile(pdf, out_dir / name)
+            print(f"Built {out_dir.name}/{cv['pdf']} ({cv['label']}, {pages} A4 page{'s' if pages > 1 else ''}).")
 
 
 def main():
@@ -400,18 +409,21 @@ def main():
     parser.add_argument("--style", type=Path, help="directory holding an alternative cv.sty")
     parser.add_argument("--out", type=Path, help="output directory for --style builds")
     args = parser.parse_args()
-    cv = json.loads((SOURCE / "content.json").read_text(encoding="utf-8"))
+    db = json.loads(DATABASE.read_text(encoding="utf-8"))
     if args.style:
-        build_pdfs(cv, args.style.resolve(), (args.out or args.style).resolve())
+        build_pdfs(db, args.style.resolve(), (args.out or args.style).resolve())
         return
-    build_pdfs(cv, SOURCE, SITE)
+    for stale in SITE.glob("Seth-Chan-CV*.pdf"):
+        if stale.name not in cv_files(db):
+            stale.unlink()
+    build_pdfs(db, SOURCE, SITE)
     for folder in ("assets", "fonts"):
         target = SITE / folder
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(SOURCE / folder, target)
     shutil.copyfile(SOURCE / "site.css", SITE / "styles.css")
-    page = render_html(cv)
+    page = render_html(db)
     (SITE / "index.html").write_text(page, encoding="utf-8")
     validate_html(page)
     print("Built docs/index.html, docs/styles.css, docs/assets/ and docs/fonts/.")

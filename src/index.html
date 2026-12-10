@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{name}} · Technical founder and AI systems developer</title>
+  <title>{{name}} · Founder and AI systems developer</title>
   <meta name="description" content="{{description}}">
   <meta name="author" content="{{name}}">
   <meta name="theme-color" content="#f3f2ee">
@@ -24,7 +24,7 @@
   <header class="bar">
     <a class="bar__mark" href="#top">{{name}}</a>
     <nav aria-label="Sections"><ul class="bar__nav">{{nav}}</ul></nav>
-    <a class="bar__cv" href="{{short_pdf}}" download>CV <span aria-hidden="true">↓</span></a>
+    <a class="bar__cv" href="{{general_pdf}}" download>CV <span aria-hidden="true">↓</span></a>
   </header>
 
   <main id="main">
@@ -66,6 +66,17 @@
       </div>
     </section>
 
+    <section class="leadership" id="leadership" aria-labelledby="leadership-title">
+      <header class="section-head">
+        <p class="section-head__label">Leadership</p>
+        <h2 class="section-head__title" id="leadership-title">{{leadership_title}}</h2>
+      </header>
+      <div class="leadership__body">
+        <dl class="facts facts--light">{{leadership_facts}}</dl>
+        <ul class="cards cards--four">{{leadership_cards}}</ul>
+      </div>
+    </section>
+
     <section class="experience" id="experience" aria-labelledby="experience-title">
       <header class="section-head">
         <p class="section-head__label">Experience</p>
@@ -74,14 +85,7 @@
       <div class="experience__grid">
         <figure class="experience__figure">{{experience_image}}</figure>
         <div class="experience__lists">
-          <h3 class="list-title">Founder and company roles</h3>
-          <ol class="entries">{{experience}}</ol>
-          <h3 class="list-title">Earlier ventures</h3>
-          <ol class="entries">{{ventures}}</ol>
-          <h3 class="list-title">Hackathons and competitions</h3>
-          <ol class="entries">{{hackathons}}</ol>
-          <h3 class="list-title">Education</h3>
-          <ol class="entries">{{education}}</ol>
+          {{experience_lists}}
           <p class="languages"><span>Languages</span> <span class="languages__value">{{languages}}</span></p>
         </div>
       </div>
@@ -97,7 +101,23 @@
 
   <footer class="foot">
     <p>© 2026 {{name}} · {{location}}</p>
-    <p>Set in Inter and Newsreader. One content file builds this site and both LaTeX CVs.</p>
+    <p>Set in Inter and Newsreader. One experience database builds this site and all four LaTeX CVs.</p>
   </footer>
+  <script>
+    // Mark the section in view in the top bar. The page works without it.
+    (() => {
+      const links = [...document.querySelectorAll('.bar__nav a')];
+      const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+      if (!('IntersectionObserver' in window)) return;
+      const seen = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      byId.forEach((_, id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
+    })();
+  </script>
 </body>
 </html>

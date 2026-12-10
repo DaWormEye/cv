@@ -1,11 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cv}[2026/12/08 Seth Chan CV: Swiss gutter grid]
-% One style for both CVs. \CVVariant is "short" (one page) or "long" (two pages).
+\ProvidesPackage{cv}[2026/12/10 Seth Chan CV: Swiss gutter grid]
+% One style for all four CVs (general, technical, founder, research).
 \RequirePackage[a4paper,top=15mm,bottom=14mm,footskip=8mm,left=17mm,right=17mm]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{xcolor}
 \RequirePackage{enumitem}
 \RequirePackage{hyperref}
+\RequirePackage{lastpage}
 \setmainfont{Inter-Regular.otf}[BoldFont=Inter-SemiBold.otf,ItalicFont=Inter-Italic.otf,Numbers={Monospaced}]
 \newfontfamily\NameFont{Inter-Bold.otf}[LetterSpace=-4]
 \definecolor{ink}{HTML}{111111}
@@ -13,35 +14,27 @@
 \definecolor{accent}{HTML}{D22B1E}
 \definecolor{hair}{HTML}{C4C4C4}
 \hypersetup{colorlinks,urlcolor=ink,linkcolor=ink,pdflang=en,pdfdisplaydoctitle}
-\def\CVshortname{short}
 \pagestyle{empty}
 \makeatletter
-\ifx\CVVariant\CVshortname\else
-  \def\@oddfoot{\makebox[\textwidth][s]{\CVFootFont\CVFootName\hfill\thepage\,/\,2}}
-  \def\@evenfoot{\@oddfoot}
-\fi
+\def\@oddfoot{\makebox[\textwidth][s]{\CVFootFont\CVFootName\hfill\thepage\,/\,\pageref*{LastPage}}}
+\def\@evenfoot{\@oddfoot}
 \makeatother
 \newcommand\CVFootFont{\fontsize{7pt}{9pt}\selectfont\color{muted}}
 \gdef\CVFootName{}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
 \newlength\gutter
 \setlength\gutter{33mm}
 \newlength\rowlabel
 \setlength\rowlabel{25mm}
 
-\ifx\CVVariant\CVshortname
-  \newcommand\CVBodySize{\fontsize{9.1pt}{12.8pt}\selectfont}
-  \newcommand\CVSectionSkip{8pt}
-  \newcommand\CVAfterRule{14pt}
-  \newcommand\CVEntrySkip{6.5pt}
-\else
-  \newcommand\CVBodySize{\fontsize{9.1pt}{12.9pt}\selectfont}
-  \newcommand\CVSectionSkip{10pt}
-  \newcommand\CVAfterRule{15pt}
-  \newcommand\CVEntrySkip{7.5pt}
-\fi
+\newcommand\CVBodySize{\fontsize{9.1pt}{12.9pt}\selectfont}
+\newcommand\CVSectionSkip{10pt}
+\newcommand\CVAfterRule{15pt}
+\newcommand\CVEntrySkip{7.5pt}
 \newcommand\CVSmall{\fontsize{8pt}{11pt}\selectfont}
 \AtBeginDocument{\raggedright\color{ink}\CVBodySize\leftskip=\gutter}
 

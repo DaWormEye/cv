@@ -1,0 +1,1116 @@
+{
+  "about": "Personal experience database. Every CV and the portfolio are built from this file by tools/build.py. Entries hold verified facts only; each entry carries the wording for each audience under bullets.general, .technical, .founder, .research and .web. A CV lists the entries it uses, in order, under cvs.<name>.sections. Unverified items and private notes live in private/EXPERIENCE-DATABASE.md, which is never committed.",
+  "as_of": "2026-12-10",
+  "person": {
+    "name": "Seth Chan",
+    "location": "Stockholm, Sweden",
+    "portfolio": "https://dawormeye.github.io/cv/",
+    "languages": "English, Swedish",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "short": "linkedin.com/in/seth-chan-792b58336",
+        "url": "https://se.linkedin.com/in/seth-chan-792b58336"
+      },
+      {
+        "label": "GitHub",
+        "short": "github.com/DaWormEye",
+        "url": "https://github.com/DaWormEye"
+      },
+      {
+        "label": "Corteqx",
+        "short": "corteqx.com",
+        "url": "https://corteqx.com/"
+      }
+    ]
+  },
+  "entries": {
+    "corteqx": {
+      "kind": "venture",
+      "name": "Corteqx",
+      "role": "Founder & Developer",
+      "roles": {
+        "research": "Founder · research data and evaluation"
+      },
+      "date": "2025 – present",
+      "place": "Stockholm",
+      "url": "https://corteqx.com/",
+      "facts": [
+        "Sole founder and developer; about two years of independent development and financial research (StokkAI in 2025 is the predecessor).",
+        "Three areas: earnings intelligence, news intelligence, political intelligence.",
+        "Built the data infrastructure, AI agents, research systems, APIs, frontend, backend and deployment.",
+        "Public beta (free, since 6 November 2026), AI research assistant (Corteqx AI) and a public MCP server.",
+        "Internal measurements, December 2026: 547,809 historical earnings events across 20 markets; 23,329 securities; about 146 million market-price data points; over 31,000 archived Swedish financial reports (31,037); nearly 31,000 Swedish earnings events with measured market reactions; 886 Swedish listed companies on the platform; over 10,700 structured government budget facts (10,712); more than 1,500 published earnings analyses.",
+        "Earnings-reaction model v3 lowered the primary error score from 0.5366 to 0.5106 (4.8%) on a sealed historical holdout (published on LinkedIn).",
+        "Commercial: strategy, positioning, marketing, presentations, advisor recruitment, potential partnerships. Initiated a commercial dialogue with Avanza, including its CEO: ongoing, not a partnership."
+      ],
+      "notes": "Never call the Avanza dialogue a partnership. Never name market-data providers. Paper trading is simulated only.",
+      "bullets": {
+        "general": [
+          "A financial intelligence platform that connects company earnings, real-world news and political decisions. The public beta, an AI research assistant and a public MCP server are live.",
+          "Developed the whole system myself, from data infrastructure and AI agents to the web application and servers. It holds 547,809 historical earnings events across 20 markets and has published over 1,500 earnings analyses.",
+          "Run the commercial side as well: positioning, marketing, presentations, advisor recruitment and early partnership conversations."
+        ],
+        "technical": [
+          "Designed, built and operate, as sole developer, a financial intelligence platform for earnings, news and political intelligence: data infrastructure, AI agents, research systems, APIs, frontend, backend and deployment.",
+          "Earnings pipeline: reporting dates collected in advance, reports captured at publication with minute-level timing, expectations fixed before each report and analysis published after it. Over 1,500 analyses published.",
+          "Data layer of 547,809 historical earnings events across 20 markets, 23,329 securities, about 146 million price data points and over 31,000 archived Swedish financial reports.",
+          "Collectors and document processing for financial reports, issuer announcements, earnings webcasts (speech-to-text on a local GPU) and parliamentary records, with the source of every fact kept. Over 10,700 structured government budget facts.",
+          "Next.js and TypeScript web application with pages for 886 Swedish listed companies, an AI research assistant with spend limits and a public MCP server.",
+          "Self-managed Linux GPU server for collection and local inference, and a public server with blue-green deployments, Docker, systemd, PostgreSQL and nightly backups with restore checks."
+        ],
+        "founder": [
+          "Three connected products: earnings intelligence, news intelligence and political intelligence. About two years of development; free public beta since November 2026.",
+          "Built everything myself: data infrastructure, AI agents, research systems, APIs, web application and hosting.",
+          "Scale in December 2026: 886 Swedish listed companies covered, over 1,500 earnings analyses published and 547,809 historical earnings events across 20 markets.",
+          "Launched an AI research assistant and a public MCP server that lets AI tools query Corteqx data.",
+          "Own commercial strategy, product positioning, marketing and presentations, and recruit advisors.",
+          "Initiated a commercial dialogue with Avanza, including its CEO. The dialogue is ongoing; no partnership has been agreed."
+        ],
+        "research": [
+          "Built the research data infrastructure for a financial intelligence platform: 547,809 historical earnings events across 20 markets, 23,329 securities and about 146 million price data points.",
+          "Assembled nearly 31,000 Swedish earnings events with measured market reactions and an archive of over 31,000 Swedish financial reports.",
+          "Evaluate earnings-reaction models on sealed historical holdouts with point-in-time data. Version 3 lowered the primary error score from 0.5366 to 0.5106 (4.8%).",
+          "Study how real-world events affect companies, business segments and financial results, and how government budgets and political decisions reach the economy."
+        ],
+        "web": [
+          "Sole founder of a financial intelligence platform that connects company earnings, real-world news and political decisions; public beta, AI research assistant and public MCP server live.",
+          "Built the data infrastructure, AI agents, research systems, APIs, frontend, backend and deployment.",
+          "Responsible for commercial strategy, positioning, marketing, presentations and advisor recruitment."
+        ]
+      }
+    },
+    "marqent": {
+      "kind": "venture",
+      "name": "Marqent UF",
+      "role": "Co-founder & CEO",
+      "date": "2026 – present",
+      "place": "Stockholm",
+      "url": "https://ungforetagsamhet.se/company/marqent-uf",
+      "facts": [
+        "Student company (Ung Företagsamhet) with a founding team; AI-powered marketing and automation for small businesses.",
+        "Generates marketing content, plans campaigns, identifies potential customers, automates repetitive workflows.",
+        "Work: AI agents, multi-tenant architecture, Next.js, TypeScript, PostgreSQL, row-level security, automated marketing workflows, model routing across commercial and local models, human approval and safety controls, business development, branding, strategy, server procurement and deployment."
+      ],
+      "notes": "No customers, revenue or competition results confirmed. Do not name teammates without consent.",
+      "bullets": {
+        "general": [
+          "Lead a student company in the Ung Företagsamhet programme that builds AI marketing and automation tools for small businesses.",
+          "Responsible for strategy, business development and branding within the founding team, and for the platform, where AI drafts content and campaigns and people approve them."
+        ],
+        "technical": [
+          "Built a multi-tenant platform in Next.js, TypeScript and PostgreSQL with row-level security for a student company making AI marketing tools for small businesses.",
+          "Agents generate content, plan campaigns, find potential customers and automate routine workflows. Scheduled agent work is draft-only; publishing needs human approval.",
+          "Model routing across commercial APIs and local models (Ollama, LM Studio); procured and set up the server and deployment infrastructure."
+        ],
+        "founder": [
+          "Co-founded and lead a student company in the Ung Företagsamhet programme that develops AI marketing and automation for small businesses: content, campaign plans, prospect lists and automated routine work.",
+          "Set strategy, business development and branding as part of a founding team.",
+          "Built the platform and chose its operating principle, that agents draft and people approve; procured the server and deployment infrastructure."
+        ],
+        "research": [
+          "Lead a student company that builds AI marketing tools for small businesses; built its multi-tenant platform."
+        ],
+        "web": [
+          "Lead a student company in the Ung Företagsamhet programme that builds AI marketing and automation tools for small businesses.",
+          "Strategy, business development and branding within the founding team; built the multi-tenant platform."
+        ]
+      }
+    },
+    "demoverket": {
+      "kind": "venture",
+      "name": "Demoverket",
+      "role": "Founder, sole proprietorship",
+      "date": "2026 – present",
+      "place": "Stockholm",
+      "facts": [
+        "Registered Swedish sole proprietorship (enskild firma).",
+        "One project: personalised mobile web-app demonstrations for local restaurants, generated from structured business information, with automated browser-based QA and recorded walkthroughs."
+      ],
+      "notes": "Registration date and outreach outcomes not confirmed. The business signature is exactly /demoverket.",
+      "bullets": {
+        "general": [
+          "My registered sole proprietorship. One project generated personalised mobile web-app demos for local restaurants, checked them with automated browser tests and recorded walkthroughs for outreach."
+        ],
+        "technical": [
+          "Generator of personalised mobile web-app demos for local restaurants from structured business information, with automated browser-based QA and recorded walkthroughs."
+        ],
+        "founder": [
+          "Registered Swedish sole proprietorship for my independent commercial work.",
+          "Built a system that turns business information about local restaurants into personalised mobile web-app demos, tests them in a browser automatically and records walkthroughs for outreach."
+        ]
+      }
+    },
+    "stakehold": {
+      "kind": "venture",
+      "name": "Stakehold",
+      "role": "Co-founder & iOS Developer",
+      "date": "2024 – 2025",
+      "place": "Stockholm",
+      "facts": [
+        "iOS platform for sharing startup ideas, discovering projects and finding collaborators; built with a co-founder.",
+        "SwiftUI, Firebase Authentication, Cloud Firestore, Firebase Storage, user profiles; website in HTML, CSS and JavaScript with an interactive Three.js globe; product design and interface animation."
+      ],
+      "notes": "App Store or TestFlight release not confirmed.",
+      "bullets": {
+        "general": [
+          "Built an iOS app with a co-founder for sharing startup ideas and finding collaborators, in SwiftUI on Firebase, plus its website with an interactive Three.js globe."
+        ],
+        "technical": [
+          "Native SwiftUI app for sharing startup ideas, discovering projects and finding collaborators, with profiles, Firebase Authentication, Cloud Firestore and Storage. Website in HTML, CSS and JavaScript with an interactive Three.js globe."
+        ],
+        "founder": [
+          "One of my first ventures, started with a co-founder: an iOS platform for sharing startup ideas, discovering projects and finding collaborators. Built the SwiftUI app, the website and the product design."
+        ],
+        "web": [
+          "iOS platform for sharing startup ideas, discovering projects and finding collaborators, built with a co-founder in SwiftUI on Firebase, with a Three.js website."
+        ]
+      }
+    },
+    "stokkai": {
+      "kind": "research",
+      "name": "StokkAI",
+      "role": "Financial machine learning research",
+      "roles": {
+        "research": "Independent research",
+        "founder": "Predecessor to Corteqx"
+      },
+      "date": "2025",
+      "facts": [
+        "Seven generations of stock-prediction systems, April to November 2025.",
+        "TensorFlow and Keras LSTM models; daily and intraday data; technical indicators; XGBoost classifiers; PyTorch expert ensembles; Optuna; chronological validation; transaction-cost modelling.",
+        "Over 1,100 trained and compared model checkpoints (1,161).",
+        "Azure Container Apps, Docker, Azure Container Registry, Blob Storage; automated daily execution."
+      ],
+      "notes": "No live trading results. Never claim returns.",
+      "bullets": {
+        "general": [
+          "The predecessor to Corteqx: seven generations of stock-prediction systems in Python, from LSTM networks to XGBoost and PyTorch ensembles, deployed on Azure with automated daily runs."
+        ],
+        "technical": [
+          "Seven generations of stock-prediction systems on daily and intraday data: TensorFlow/Keras LSTMs, technical indicators, XGBoost classifiers and PyTorch expert ensembles.",
+          "Optuna hyperparameter searches with chronological validation and transaction-cost modelling; trained and compared over 1,100 model checkpoints.",
+          "Deployed on Azure Container Apps with Docker, Container Registry and Blob Storage, with automated daily runs."
+        ],
+        "founder": [
+          "Seven generations of stock-prediction systems, deployed on Azure with automated daily runs. The work became the research and machine learning foundation of Corteqx."
+        ],
+        "research": [
+          "Seven generations of stock-prediction systems, moving from TensorFlow/Keras LSTM networks on daily and intraday prices to technical-indicator features, XGBoost classifiers and PyTorch expert ensembles.",
+          "Tuned models with Optuna under chronological validation and transaction-cost modelling; trained and compared over 1,100 model checkpoints.",
+          "Most results that looked promising in early tests did not survive chronological testing with costs. That shaped the evaluation rules I use at Corteqx.",
+          "Ran the final systems as an automated daily prediction service on Azure (Container Apps, Docker, Blob Storage)."
+        ]
+      }
+    },
+    "predictive-lab": {
+      "kind": "research",
+      "name": "Predictive Intelligence Lab",
+      "role": "Forecasting research at Corteqx",
+      "date": "2026",
+      "facts": [
+        "Framework for evaluating financial forecasting methods against historical outcomes and professional analyst expectations.",
+        "Point-in-time datasets, historical earnings reconstruction, revenue and operating-profit forecasting, analyst comparisons, margin decomposition, historical holdouts, look-ahead and leakage prevention.",
+        "One dataset: about 18,960 first-reported financial observations across 870 issuers."
+      ],
+      "notes": "Never imply the models consistently outperform professional analysts.",
+      "bullets": {
+        "technical": [
+          "Tests revenue and operating-profit forecasts against reported results and analyst estimates on point-in-time data, with historical holdouts and leakage controls."
+        ],
+        "research": [
+          "Built a framework that evaluates financial forecasting methods against historical outcomes and professional analyst estimates, to find where models succeed and where they fail.",
+          "Point-in-time datasets and historical earnings reconstruction; one dataset holds about 18,960 first-reported financial observations across 870 issuers.",
+          "Forecast revenue and operating profit, decompose margins and test on historical holdouts, with controls against look-ahead bias and information leakage. The errors found feed back into the methods."
+        ],
+        "web": [
+          "Evaluates revenue and operating-profit forecasts against reported results and analyst estimates on point-in-time data."
+        ]
+      }
+    },
+    "trading-research": {
+      "kind": "research",
+      "name": "Algorithmic trading research",
+      "role": "Simulated trading",
+      "date": "2026",
+      "facts": [
+        "Automated paper-trading infrastructure connected to Interactive Brokers.",
+        "Earnings forecasts, directional signals, position management, execution rules, risk controls, historical evaluation; holding periods, ensembles, execution strategies, transaction-cost assumptions.",
+        "Monitoring that separates forecasting accuracy from trading performance."
+      ],
+      "notes": "Paper trading only. No claim of live profitability.",
+      "bullets": {
+        "technical": [
+          "Paper-trading system on Interactive Brokers: forecasts and signals drive positions, execution rules and risk controls; monitoring separates forecast accuracy from trading results."
+        ],
+        "research": [
+          "Built automated paper-trading infrastructure on Interactive Brokers that turns earnings forecasts and directional signals into positions under execution rules and risk controls.",
+          "Compared holding periods, model ensembles, execution strategies and transaction-cost assumptions in simulation, with monitoring that separates forecasting accuracy from trading performance."
+        ],
+        "web": [
+          "Paper-trading system on Interactive Brokers that separates forecast accuracy from trading performance. Simulated only."
+        ]
+      }
+    },
+    "research-article": {
+      "kind": "research",
+      "name": "Research article",
+      "role": "Unpublished manuscript",
+      "date": "",
+      "facts": [
+        "Research article with multiple experimental iterations, external testing and structured research appendices."
+      ],
+      "notes": "Not published or peer reviewed. Topic and date to be added by the owner.",
+      "bullets": {
+        "general": [
+          "Wrote a research article through several experimental iterations, with external testing and structured appendices."
+        ],
+        "research": [
+          "Wrote a research article developed through several experimental iterations, with external testing and structured research appendices."
+        ]
+      }
+    },
+    "forecasting-agent": {
+      "kind": "project",
+      "name": "Autonomous forecasting agent",
+      "role": "Metaculus FutureEval",
+      "date": "2026",
+      "facts": [
+        "AI forecasting agent for the Metaculus FutureEval benchmark: local language models, structured financial information, Corteqx data through MCP, historical evaluation on resolved questions."
+      ],
+      "notes": "Keep scores private.",
+      "bullets": {
+        "technical": [
+          "Agent for the Metaculus FutureEval benchmark that combines local language models with Corteqx data through MCP, evaluated on resolved questions."
+        ],
+        "research": [
+          "Agent that gathers evidence, weighs uncertainty and produces probabilistic forecasts for the Metaculus FutureEval benchmark, using local language models and Corteqx data through MCP; evaluated on resolved questions."
+        ],
+        "web": [
+          "Agent that gathers evidence and produces probabilistic forecasts, using local models and Corteqx data through MCP."
+        ]
+      }
+    },
+    "orchestration": {
+      "kind": "project",
+      "name": "AI agent orchestration",
+      "role": "Development workflow",
+      "date": "2026",
+      "facts": [
+        "Coordinates multiple AI coding and research agents: isolated Git worktrees, scoped permissions, written approvals, independent verification, structured handoffs."
+      ],
+      "bullets": {
+        "technical": [
+          "Workflow for running several AI coding and research agents in parallel: isolated Git worktrees, scoped permissions, written approvals, independent verification and structured handoffs."
+        ],
+        "web": [
+          "Runs several AI coding and research agents in parallel with isolated worktrees, scoped permissions, written approvals and independent checks."
+        ]
+      }
+    },
+    "film": {
+      "kind": "project",
+      "name": "Corteqx Film Studio",
+      "role": "Programmatic product film",
+      "date": "2026",
+      "facts": [
+        "HTML-based scenes, animated product interfaces, camera movements, typography, visual effects, automated rendering, sound design, narration, scene-level QC.",
+        "A Corteqx brand film was published on LinkedIn and X in December 2026."
+      ],
+      "bullets": {
+        "general": [
+          "Built a programmatic film production system: HTML scenes with animated product interfaces, rendered to video with narration and sound design. A Corteqx brand film made with it was published on LinkedIn and X in December 2026."
+        ],
+        "technical": [
+          "Product films composed as HTML scenes with animated interfaces, camera moves and typography, rendered automatically with narration, sound design and scene-level checks."
+        ],
+        "founder": [
+          "Built a programmatic film production system and directed the Corteqx brand film, published on LinkedIn and X in December 2026."
+        ]
+      }
+    },
+    "presentation-studio": {
+      "kind": "project",
+      "name": "Corteqx Presentation Studio",
+      "role": "Presentation system",
+      "date": "2026",
+      "facts": [
+        "Monochrome identity, reusable master slides, product visualisation components, perspective interface rendering, animations and transitions, interactive presentations, selectable-text PDF export, design guidelines and QC.",
+        "First major use: a 24-slide commercial product presentation prepared for a potential dialogue with Avanza."
+      ],
+      "bullets": {
+        "technical": [
+          "Reusable presentation system: master slides, perspective-rendered product interfaces, animation, interactive decks and selectable-text PDF export."
+        ],
+        "founder": [
+          "Built a reusable presentation system with a monochrome identity, master slides, product visualisations and selectable-text PDF export. First used for a 24-slide commercial presentation prepared for Avanza."
+        ],
+        "web": [
+          "Reusable presentation system with master slides, rendered product interfaces, animation and selectable-text PDF export. First used for a 24-slide commercial presentation."
+        ]
+      }
+    },
+    "social-engine": {
+      "kind": "project",
+      "name": "Social publishing engine",
+      "role": "Marketing automation",
+      "date": "2026",
+      "facts": [
+        "Prepares company stories, report commentary, news-related content and visual assets for LinkedIn and X with company-specific knowledge, factual verification, scheduling, human approval, publishing controls and post-publication verification."
+      ],
+      "bullets": {
+        "technical": [
+          "Company stories, report commentary and visuals for LinkedIn and X, with fact verification, scheduling, human approval and checks after publishing."
+        ],
+        "founder": [
+          "Automated LinkedIn and X content for Corteqx: company stories, report commentary and visuals, with fact checks, human approval and verification after publishing."
+        ],
+        "web": [
+          "Company stories, report commentary and visuals for LinkedIn and X, with fact checks, human approval and verification after publishing."
+        ]
+      }
+    },
+    "channel-foundry": {
+      "kind": "project",
+      "name": "Channel Foundry",
+      "role": "Generative video workflow",
+      "date": "2026",
+      "facts": [
+        "Agent-driven video production: scene generation, visual continuity, scene-level quality checks, targeted regeneration, evaluation of assembled videos."
+      ],
+      "bullets": {
+        "technical": [
+          "Agent-driven video production: scene generation, visual continuity, scene-level quality checks, targeted regeneration and evaluation of the assembled video."
+        ],
+        "web": [
+          "Agent-driven video production with visual continuity, scene-level checks and targeted regeneration."
+        ]
+      }
+    },
+    "vultr": {
+      "kind": "competition",
+      "name": "Vultr Hackathon",
+      "role": "Team project",
+      "date": "Nov 2026",
+      "place": "Stockholm",
+      "facts": [
+        "Self-healing web-scraping agent: LLM-generated scrapers, vision models check extracted information against screenshots, automatic regeneration when sites change, generated code in gVisor sandboxes."
+      ],
+      "notes": "No placing confirmed.",
+      "bullets": {
+        "general": [
+          "A self-healing web-scraping agent: language models write the scrapers, vision models check the results against screenshots and the agent rewrites a scraper when its site changes."
+        ],
+        "technical": [
+          "Self-healing web-scraping agent: language models generate scrapers, vision models check extracted data against screenshots, scrapers regenerate when a site changes, and generated code runs in gVisor sandboxes."
+        ],
+        "founder": [
+          "A self-healing web-scraping agent that rewrites its scrapers when websites change and runs generated code in gVisor sandboxes."
+        ]
+      }
+    },
+    "codegeist": {
+      "kind": "competition",
+      "name": "Atlassian Codegeist 2026",
+      "role": "Entrant, in progress",
+      "date": "Dec 2026",
+      "facts": [
+        "Atlassian Forge application connected to Corteqx through its MCP endpoint. Submission deadline 22 December 2026."
+      ],
+      "notes": "Mark as in progress until submission is confirmed. Never list applications as results.",
+      "bullets": {
+        "default": [
+          "Building an Atlassian Forge app connected to Corteqx through its MCP endpoint."
+        ]
+      }
+    },
+    "coach": {
+      "kind": "leadership",
+      "name": "Reimersholme IK",
+      "role": "Youth football coach",
+      "date": "",
+      "place": "Stockholm",
+      "facts": [
+        "Coached children aged 6–13 in football, starting around grade 7 or 8."
+      ],
+      "notes": "Start year and whether the role is ongoing to be confirmed. No coaching certifications verified.",
+      "bullets": {
+        "general": [
+          "Coach children aged 6 to 13, a role I took on in lower secondary school: running sessions, teaching technique and teamwork, and working with players of very different ages."
+        ],
+        "founder": [
+          "Coach youth football players aged 6 to 13, a role I took on in lower secondary school."
+        ],
+        "research": [
+          "Coach youth football players aged 6 to 13."
+        ],
+        "web": [
+          "Coach children aged 6 to 13, a role I took on in lower secondary school."
+        ]
+      }
+    },
+    "referee": {
+      "kind": "leadership",
+      "name": "Youth referee training, 7-a-side football",
+      "role": "Reimersholme IK",
+      "date": "Mar 2026",
+      "place": "Stockholm",
+      "facts": [
+        "Completed youth football referee training (7-a-side) on 14 March 2026 at Zinkensdamm, arranged by Reimersholme IK. Registered in FOGIS under the Stockholm Football Association."
+      ],
+      "notes": "Do not claim an active referee licence.",
+      "bullets": {
+        "general": [
+          "Completed the youth referee course for 7-a-side football at Zinkensdamm. Registered in FOGIS under the Stockholm Football Association."
+        ],
+        "web": [
+          "Completed the youth referee course for 7-a-side football in March 2026; registered in FOGIS under the Stockholm Football Association."
+        ]
+      }
+    },
+    "student-council": {
+      "kind": "leadership",
+      "name": "Student council",
+      "role": "Class representative",
+      "date": "",
+      "facts": [
+        "Represented my class in the student council; took part in discussions about the school environment."
+      ],
+      "notes": "School and years to be confirmed.",
+      "bullets": {
+        "general": [
+          "Represented my class and its views in discussions about the school environment."
+        ],
+        "founder": [
+          "Represented my class in discussions about the school environment."
+        ],
+        "web": [
+          "Represented my class and its views in discussions about the school environment."
+        ]
+      }
+    },
+    "coop": {
+      "kind": "work",
+      "name": "Coop",
+      "role": "Work experience placement (PRAO)",
+      "date": "",
+      "facts": [
+        "One- or two-week PRAO placement: retail operations, teamwork, professional working environment."
+      ],
+      "notes": "Not regular employment. Exact length and year to be confirmed.",
+      "bullets": {
+        "general": [
+          "School work placement in a grocery store: day-to-day retail operations and teamwork in a professional workplace."
+        ],
+        "web": [
+          "School work placement in retail operations."
+        ]
+      }
+    },
+    "norra-real": {
+      "kind": "education",
+      "name": "Norra Real",
+      "role": "Upper secondary school, mathematics specialisation",
+      "date": "2024 – 2027",
+      "place": "Stockholm",
+      "facts": [
+        "Upper secondary education with a mathematics specialisation; expected graduation 2027."
+      ],
+      "bullets": {
+        "general": [
+          "Expected graduation 2027. Alongside my studies I build software products, research systems and companies."
+        ],
+        "research": [
+          "Expected graduation 2027."
+        ],
+        "web": [
+          "Expected graduation 2027."
+        ]
+      }
+    },
+    "hogalid": {
+      "kind": "education",
+      "name": "Högalidsskolan",
+      "role": "Compulsory school",
+      "date": "Completed 2024",
+      "place": "Stockholm",
+      "facts": [
+        "Merit rating 330 out of 340.",
+        "Represented Högalidsskolan in the Swedish School Table Tennis Championship. The school reportedly won; format and individual results unconfirmed."
+      ],
+      "notes": "Never describe Seth as an individual Swedish champion.",
+      "bullets": {
+        "general": [
+          "Final merit rating of 330 out of 340. Represented the school in the Swedish School Table Tennis Championship."
+        ],
+        "technical": [
+          "Final merit rating of 330 out of 340."
+        ],
+        "founder": [
+          "Final merit rating of 330 out of 340."
+        ],
+        "research": [
+          "Final merit rating of 330 out of 340."
+        ],
+        "web": [
+          "Final merit rating of 330 out of 340."
+        ]
+      }
+    }
+  },
+  "skills": {
+    "general": [
+      {
+        "label": "Technical",
+        "value": "Python, TypeScript, SQL and Swift; AI agents and machine learning; web, iOS and server development"
+      },
+      {
+        "label": "Creative",
+        "value": "Product design, presentations, motion graphics and video production"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Swedish"
+      }
+    ],
+    "technical": [
+      {
+        "label": "Programming",
+        "value": "Python, TypeScript, JavaScript, SQL, Swift, Bash"
+      },
+      {
+        "label": "AI & ML",
+        "value": "LLM agents, MCP servers, agent orchestration, PyTorch, TensorFlow/Keras, XGBoost, Optuna, local inference (Ollama, LM Studio), speech-to-text"
+      },
+      {
+        "label": "Data",
+        "value": "Web scraping, browser automation, document processing, PostgreSQL, SQLite, point-in-time datasets"
+      },
+      {
+        "label": "Product",
+        "value": "Next.js, React, FastAPI, SwiftUI, Firebase, Three.js; product design and programmatic video"
+      },
+      {
+        "label": "Infrastructure",
+        "value": "Linux, Docker, systemd, Azure, Cloudflare, local GPU servers"
+      }
+    ],
+    "founder": [
+      {
+        "label": "Commercial",
+        "value": "Commercial strategy, product positioning, marketing, presentations, advisor recruitment"
+      },
+      {
+        "label": "Technical",
+        "value": "Full-stack and AI development: Python, TypeScript, Next.js, SwiftUI, LLM agents, machine learning, Linux servers"
+      },
+      {
+        "label": "Creative",
+        "value": "Product design, motion graphics, programmatic video"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Swedish"
+      }
+    ],
+    "research": [
+      {
+        "label": "Methods",
+        "value": "Point-in-time datasets, chronological validation, historical holdouts, look-ahead and leakage controls, transaction-cost modelling, hyperparameter optimisation, margin decomposition"
+      },
+      {
+        "label": "ML",
+        "value": "PyTorch, TensorFlow/Keras, XGBoost, Optuna, LSTM networks, model ensembles, LLM agents"
+      },
+      {
+        "label": "Data",
+        "value": "Python, SQL, PostgreSQL, SQLite, document processing, web scraping"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Swedish"
+      }
+    ],
+    "interests": [
+      {
+        "label": "Sport",
+        "value": "Football with Reimersholme IK; table tennis; previously chess, tennis and floorball"
+      }
+    ]
+  },
+  "cvs": {
+    "general": {
+      "pdf": "Seth-Chan-CV.pdf",
+      "label": "General CV",
+      "max_pages": 2,
+      "headline": "Student, founder and software developer",
+      "summary": "I am completing upper secondary school at Norra Real with a mathematics specialisation and graduate in 2027. Over the past two years I have built Corteqx, a financial intelligence platform, on my own. I also lead Marqent UF, a student company, run my registered sole proprietorship and coach youth football at Reimersholme IK.",
+      "sections": [
+        {
+          "heading": "Ventures",
+          "entries": [
+            "corteqx",
+            "marqent",
+            "demoverket",
+            "stakehold"
+          ]
+        },
+        {
+          "heading": "Leadership & work",
+          "entries": [
+            "coach",
+            "referee",
+            "student-council",
+            "coop"
+          ]
+        },
+        {
+          "heading": "Education",
+          "entries": [
+            "norra-real",
+            "hogalid",
+            "research-article"
+          ]
+        },
+        {
+          "heading": "Selected projects",
+          "entries": [
+            "stokkai",
+            "film",
+            "vultr"
+          ]
+        },
+        {
+          "heading": "Skills",
+          "rows": "general"
+        },
+        {
+          "heading": "Interests",
+          "rows": "interests"
+        }
+      ]
+    },
+    "technical": {
+      "pdf": "Seth-Chan-CV-Technical.pdf",
+      "aliases": [
+        "Seth-Chan-CV-Extended.pdf"
+      ],
+      "label": "Technical CV",
+      "max_pages": 2,
+      "headline": "AI systems and software developer",
+      "summary": "I design, build and operate AI systems end to end: data collection and document processing, LLM agents, machine learning and historical evaluation, APIs, web applications and the Linux and GPU servers they run on. Corteqx, the financial intelligence platform I built alone, holds 547,809 historical earnings events across 20 markets. AI coding agents write much of the implementation through an orchestration workflow I built; architecture, review and verification stay with me.",
+      "sections": [
+        {
+          "heading": "Experience",
+          "entries": [
+            "corteqx",
+            "marqent"
+          ]
+        },
+        {
+          "heading": "Machine learning & research",
+          "entries": [
+            "stokkai",
+            "predictive-lab",
+            "trading-research"
+          ]
+        },
+        {
+          "heading": "Selected projects",
+          "entries": [
+            "orchestration",
+            "forecasting-agent",
+            "film",
+            "presentation-studio",
+            "social-engine",
+            "channel-foundry",
+            "demoverket",
+            "stakehold"
+          ]
+        },
+        {
+          "heading": "Hackathons",
+          "entries": [
+            "vultr",
+            "codegeist"
+          ]
+        },
+        {
+          "heading": "Technical skills",
+          "rows": "technical"
+        },
+        {
+          "heading": "Education",
+          "entries": [
+            "norra-real",
+            "hogalid"
+          ]
+        }
+      ]
+    },
+    "founder": {
+      "pdf": "Seth-Chan-CV-Founder.pdf",
+      "label": "Founder CV",
+      "max_pages": 2,
+      "headline": "Founder of Corteqx · Co-founder & CEO of Marqent UF",
+      "summary": "Sole founder of Corteqx, a financial intelligence platform that connects company earnings, real-world news and political decisions. I built the product myself over about two years and run its commercial work: positioning, marketing, presentations, advisor recruitment and partnership conversations. I also co-founded and lead Marqent UF, a student company, and run Demoverket, my registered sole proprietorship.",
+      "sections": [
+        {
+          "heading": "Ventures",
+          "entries": [
+            "corteqx",
+            "marqent",
+            "demoverket",
+            "stakehold",
+            "stokkai"
+          ]
+        },
+        {
+          "heading": "Product & go-to-market",
+          "entries": [
+            "presentation-studio",
+            "film",
+            "social-engine"
+          ]
+        },
+        {
+          "heading": "Competitions",
+          "entries": [
+            "vultr",
+            "codegeist"
+          ]
+        },
+        {
+          "heading": "Leadership",
+          "entries": [
+            "coach",
+            "student-council"
+          ]
+        },
+        {
+          "heading": "Education",
+          "entries": [
+            "norra-real",
+            "hogalid"
+          ]
+        },
+        {
+          "heading": "Skills",
+          "rows": "founder"
+        }
+      ]
+    },
+    "research": {
+      "pdf": "Seth-Chan-CV-Research.pdf",
+      "label": "Research CV",
+      "max_pages": 2,
+      "headline": "Financial forecasting and machine learning research",
+      "summary": "I study how well financial outcomes can be forecast and why forecasts fail. The work runs from seven generations of stock-prediction models to a forecasting lab that tests revenue and operating-profit forecasts against reported results and professional analyst estimates, on point-in-time data. I am completing upper secondary school at Norra Real with a mathematics specialisation.",
+      "sections": [
+        {
+          "heading": "Research",
+          "entries": [
+            "predictive-lab",
+            "stokkai",
+            "corteqx",
+            "trading-research",
+            "forecasting-agent",
+            "research-article"
+          ]
+        },
+        {
+          "heading": "Education",
+          "entries": [
+            "norra-real",
+            "hogalid"
+          ]
+        },
+        {
+          "heading": "Methods & tools",
+          "rows": "research"
+        },
+        {
+          "heading": "Other experience",
+          "entries": [
+            "marqent",
+            "coach"
+          ]
+        }
+      ]
+    }
+  },
+  "web": {
+    "headline": "Founder · AI systems developer",
+    "description": "Seth Chan is a founder and AI systems developer in Stockholm: founder of Corteqx, co-founder and CEO of Marqent UF, and a student at Norra Real.",
+    "intro": "I build AI systems that read the world’s information, test what they believe against history and put the result in front of people who make decisions.",
+    "intro_detail": "Sole founder of Corteqx, a financial intelligence platform I have built over two years. Co-founder and CEO of Marqent UF, and founder of Demoverket. I study mathematics at Norra Real, graduate in 2027 and coach youth football at Reimersholme IK.",
+    "now": [
+      {
+        "label": "Building",
+        "value": "Corteqx’s news and political intelligence"
+      },
+      {
+        "label": "Leading",
+        "value": "Marqent UF"
+      },
+      {
+        "label": "Entered",
+        "value": "Atlassian Codegeist 2026, in progress"
+      }
+    ],
+    "how": "I own the architecture, the product decisions and the verification. For much of the implementation I direct AI coding agents (Claude Code and Codex) through a workflow I built: work is proposed in writing, approved by me, run in isolated workspaces and checked independently before it ships.",
+    "featured": [
+      {
+        "id": "corteqx",
+        "index": "01",
+        "kicker": "Sole Founder & Developer · 2025 – present",
+        "title": "Corteqx",
+        "lede": "A financial intelligence platform that connects company earnings, real-world news and political decisions, built alone over two years.",
+        "facts": [
+          {
+            "value": "547,809",
+            "label": "historical earnings events, 20 markets"
+          },
+          {
+            "value": "886",
+            "label": "Swedish listed companies covered"
+          },
+          {
+            "value": "1,500+",
+            "label": "earnings analyses published"
+          }
+        ],
+        "facts_note": "Internal figures, December 2026.",
+        "areas": [
+          {
+            "title": "Earnings intelligence",
+            "text": "Reports collected at publication with minute-level timing, earnings calendars, expectations fixed before each report and analysis after it."
+          },
+          {
+            "title": "News intelligence",
+            "text": "Research into how real-world events reach companies, business segments and financial results."
+          },
+          {
+            "title": "Political intelligence",
+            "text": "Over 10,700 structured facts from government budgets, tied to parliamentary activity and political decisions."
+          },
+          {
+            "title": "Research and evaluation",
+            "text": "About 146 million price data points and 31,000 archived Swedish reports. Forecasts are scored on sealed historical holdouts with point-in-time data."
+          },
+          {
+            "title": "Product and infrastructure",
+            "text": "Next.js application, an AI research assistant and a public MCP server, running on my own Linux GPU server and a public server with blue-green deploys."
+          },
+          {
+            "title": "Commercial",
+            "text": "Positioning, marketing, presentations and advisor recruitment. Early conversations with established figures in Swedish finance are ongoing."
+          }
+        ],
+        "images": [
+          {
+            "src": "assets/corteqx-discover.webp",
+            "alt": "Corteqx Discover page: a search field above sector cards for basic materials, industrials, health care, technology and financials, each illustrated with an artwork.",
+            "caption": "Discover"
+          },
+          {
+            "src": "assets/corteqx-policy.webp",
+            "alt": "Corteqx Policy page showing Sweden’s proposed 2027 budget of 1,573 billion kronor, with spending by area led by defence and civil preparedness.",
+            "caption": "Policy · Swedish state budget"
+          },
+          {
+            "src": "assets/corteqx-earnings.webp",
+            "alt": "Corteqx earnings calendar for February 2027 with company logos on each day and a list of reports for 17 February, filtered by market.",
+            "caption": "Earnings calendar"
+          }
+        ],
+        "links": [
+          {
+            "label": "Visit corteqx.com",
+            "url": "https://corteqx.com/"
+          }
+        ]
+      },
+      {
+        "id": "marqent",
+        "index": "02",
+        "kicker": "Co-founder & CEO · 2026 – present",
+        "title": "Marqent UF",
+        "lede": "AI marketing and automation for small businesses that does the research and drafting, and asks before it acts.",
+        "body": "Marqent is our student company in the Ung Företagsamhet programme. Within the founding team I lead strategy, business development and branding, and I built the platform: a multi-tenant application that generates marketing content, plans campaigns, finds potential customers and automates routine work. Scheduled agent work is draft-only, so nothing is published without a person approving it. Models run through commercial APIs or locally through Ollama and LM Studio, on servers we procured ourselves.",
+        "stack": "Next.js · TypeScript · PostgreSQL with row-level security · multi-model routing",
+        "image": {
+          "src": "assets/portrait-reading.webp",
+          "alt": "Seth reading printed Marqent material at a classroom desk, a laptop beside him.",
+          "position": "50% 35%"
+        },
+        "links": [
+          {
+            "label": "Marqent UF at Ung Företagsamhet",
+            "url": "https://ungforetagsamhet.se/company/marqent-uf"
+          }
+        ]
+      },
+      {
+        "id": "stokkai",
+        "index": "03",
+        "kicker": "Financial machine learning research · 2025",
+        "title": "StokkAI",
+        "lede": "Seven generations of stock-prediction systems, and an early lesson in honest evaluation.",
+        "body": "StokkAI started with TensorFlow LSTM models on Swedish stock prices and moved through XGBoost classifiers, Optuna searches and PyTorch expert ensembles: over 1,100 trained checkpoints in all. Each version was tested chronologically and with transaction costs, which is where most promising results disappeared. That lesson shaped how Corteqx evaluates models today, from the Predictive Intelligence Lab to its paper-trading research. The last versions ran as a daily Docker service on Azure.",
+        "timeline": [
+          {
+            "when": "Apr 2025",
+            "what": "TensorFlow LSTM models on daily and intraday prices"
+          },
+          {
+            "when": "May 2025",
+            "what": "Technical indicators and XGBoost classifiers"
+          },
+          {
+            "when": "Jun 2025",
+            "what": "Optuna searches over indicator strategies"
+          },
+          {
+            "when": "Aug 2025",
+            "what": "Cross-stock relations, quarterly reports, Azure deployment"
+          },
+          {
+            "when": "Oct 2025",
+            "what": "PyTorch expert ensembles, over 1,100 checkpoints"
+          }
+        ],
+        "stack": "Python · TensorFlow · PyTorch · XGBoost · Optuna · Docker · Azure"
+      },
+      {
+        "id": "film",
+        "index": "04",
+        "kicker": "Programmatic film and presentation · 2026",
+        "title": "Corteqx Film Studio",
+        "lede": "Product films written as code: HTML scenes with animated interfaces, camera moves and type, rendered to video and narrated.",
+        "body": "Each film is its own repository, with sound design, narration and a quality check for every scene. The narrated brand film, From Grid to Growth, moves from archival trading floors to a field of 2,546 points that resolves into the Corteqx mark; it was published on LinkedIn and X in December 2026. The same visual language runs through Corteqx Presentation Studio, the system behind the company’s commercial decks.",
+        "image": {
+          "src": "assets/film-frame.webp",
+          "alt": "Frame from the film From Grid to Growth: the words “Every report, understood.” inside a spiral field of grey dots on black.",
+          "position": "50% 50%"
+        },
+        "credit": "Music: Scott Buckley, “Signal To Noise” (CC BY 4.0)."
+      }
+    ],
+    "more": [
+      "predictive-lab",
+      "trading-research",
+      "presentation-studio",
+      "orchestration",
+      "forecasting-agent",
+      "social-engine",
+      "stakehold",
+      "demoverket",
+      "channel-foundry"
+    ],
+    "more_meta": {
+      "predictive-lab": "Forecasting research · 2026",
+      "trading-research": "Quantitative research · 2026",
+      "presentation-studio": "Design system · 2026",
+      "orchestration": "Engineering · 2026",
+      "forecasting-agent": "Agents · 2026",
+      "social-engine": "Automation · 2026",
+      "stakehold": "iOS · 2024 – 2025",
+      "demoverket": "Web · 2026",
+      "channel-foundry": "Agents · video"
+    },
+    "leadership": {
+      "title": "Coaching, school and sport.",
+      "facts": [
+        {
+          "value": "330/340",
+          "label": "merit rating, Högalidsskolan"
+        },
+        {
+          "value": "6–13",
+          "label": "ages of the players I coach"
+        },
+        {
+          "value": "2027",
+          "label": "graduation, Norra Real"
+        }
+      ],
+      "cards": [
+        {
+          "id": "coach",
+          "meta": "Reimersholme IK",
+          "title": "Youth football coach"
+        },
+        {
+          "id": "referee",
+          "meta": "Stockholm FA · 2026",
+          "title": "Referee training, 7-a-side"
+        },
+        {
+          "id": "student-council",
+          "meta": "School",
+          "title": "Student council"
+        },
+        {
+          "meta": "Sport",
+          "title": "Football and table tennis",
+          "text": "Play football for Reimersholme IK. Represented Högalidsskolan in the Swedish School Table Tennis Championship. Previously chess, tennis and floorball."
+        }
+      ]
+    },
+    "experience_lists": [
+      {
+        "title": "Founder and company roles",
+        "entries": [
+          "corteqx",
+          "marqent",
+          "demoverket"
+        ]
+      },
+      {
+        "title": "Earlier ventures",
+        "entries": [
+          "stakehold",
+          "stokkai"
+        ]
+      },
+      {
+        "title": "Hackathons and competitions",
+        "entries": [
+          "vultr",
+          "codegeist"
+        ]
+      },
+      {
+        "title": "Work experience",
+        "entries": [
+          "coop"
+        ]
+      },
+      {
+        "title": "Education",
+        "entries": [
+          "norra-real",
+          "hogalid"
+        ]
+      }
+    ],
+    "portraits": {
+      "hero": {
+        "src": "assets/portrait-standing.webp",
+        "srcset": "assets/portrait-standing-900.webp 900w, assets/portrait-standing.webp 1600w",
+        "alt": "Portrait of Seth Chan in a navy jacket against a grey studio backdrop, looking into the camera."
+      },
+      "about": {
+        "src": "assets/portrait-chair.webp",
+        "srcset": "assets/portrait-chair-900.webp 900w, assets/portrait-chair.webp 1600w",
+        "alt": "Seth Chan in a white shirt, sitting backwards on a wooden chair with his arms folded over its back."
+      },
+      "experience": {
+        "src": "assets/portrait-armchair.webp",
+        "srcset": "assets/portrait-armchair-900.webp 900w, assets/portrait-armchair.webp 1600w",
+        "alt": "Seth Chan in an armchair, resting his cheek on his hand."
+      }
+    }
+  }
+}
